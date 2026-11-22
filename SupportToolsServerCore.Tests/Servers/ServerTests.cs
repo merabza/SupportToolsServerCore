@@ -16,7 +16,7 @@ public sealed class ServerTests
         RuntimeId runtimeId = RuntimeId.CreateUnique();
 
         var server = new Server(id, "dl360", webAgentId, webAgentInstallerId, "deployer", "deployers", runtimeId,
-            "/home/deployer/Download", "/opt/apps", 5);
+            "/home/deployer/Download", "/opt/apps", true, 5);
 
         Assert.Equal(id, server.Id);
         Assert.Equal("dl360", server.Name);
@@ -27,6 +27,7 @@ public sealed class ServerTests
         Assert.Equal(runtimeId, server.RuntimeId);
         Assert.Equal("/home/deployer/Download", server.ServerSideDownloadFolder);
         Assert.Equal("/opt/apps", server.ServerSideDeployFolder);
+        Assert.True(server.IsDecommissioned);
         Assert.Equal(5, server.Version);
         Assert.Empty(server.DomainEvents);
     }
@@ -38,8 +39,8 @@ public sealed class ServerTests
         RuntimeId runtimeId = RuntimeId.CreateUnique();
 
         Server first = Server.Create("PAZISI", webAgentId, webAgentId, "Administrator", "Administrators", runtimeId,
-            @"D:\Download", @"D:\Apps");
-        Server second = Server.Create("PAZISI", null, null, null, null, null, null, null);
+            @"D:\Download", @"D:\Apps", true);
+        Server second = Server.Create("PAZISI", null, null, null, null, null, null, null, false);
 
         Assert.NotEqual(first.Id, second.Id);
         Assert.Equal("PAZISI", first.Name);
@@ -50,6 +51,7 @@ public sealed class ServerTests
         Assert.Equal(runtimeId, first.RuntimeId);
         Assert.Equal(@"D:\Download", first.ServerSideDownloadFolder);
         Assert.Equal(@"D:\Apps", first.ServerSideDeployFolder);
+        Assert.True(first.IsDecommissioned);
         Assert.Equal(1, first.Version);
         Assert.Empty(first.DomainEvents);
         Assert.Null(second.WebAgentId);
@@ -59,19 +61,20 @@ public sealed class ServerTests
         Assert.Null(second.RuntimeId);
         Assert.Null(second.ServerSideDownloadFolder);
         Assert.Null(second.ServerSideDeployFolder);
+        Assert.False(second.IsDecommissioned);
     }
 
     [Fact]
     public void Update_ChangesTheValuesKeepingTheIdAndIncrementsTheVersion()
     {
         var id = ServerId.CreateUnique();
-        var server = new Server(id, "Pazisi", null, null, null, null, null, null, null, 2);
+        var server = new Server(id, "Pazisi", null, null, null, null, null, null, null, false, 2);
         ApiClientId webAgentId = ApiClientId.CreateUnique();
         ApiClientId webAgentInstallerId = ApiClientId.CreateUnique();
         RuntimeId runtimeId = RuntimeId.CreateUnique();
 
         server.Update("PAZISI", webAgentId, webAgentInstallerId, "user-a", "group-a", runtimeId, @"D:\Download",
-            @"D:\Apps");
+            @"D:\Apps", true);
 
         Assert.Equal(id, server.Id);
         Assert.Equal("PAZISI", server.Name);
@@ -82,9 +85,10 @@ public sealed class ServerTests
         Assert.Equal(runtimeId, server.RuntimeId);
         Assert.Equal(@"D:\Download", server.ServerSideDownloadFolder);
         Assert.Equal(@"D:\Apps", server.ServerSideDeployFolder);
+        Assert.True(server.IsDecommissioned);
         Assert.Equal(3, server.Version);
 
-        server.Update("PAZISI", null, null, null, null, null, null, null);
+        server.Update("PAZISI", null, null, null, null, null, null, null, false);
         Assert.Null(server.WebAgentId);
         Assert.Null(server.WebAgentInstallerId);
         Assert.Null(server.FilesUserName);
@@ -92,6 +96,7 @@ public sealed class ServerTests
         Assert.Null(server.RuntimeId);
         Assert.Null(server.ServerSideDownloadFolder);
         Assert.Null(server.ServerSideDeployFolder);
+        Assert.False(server.IsDecommissioned);
         Assert.Equal(4, server.Version);
     }
 

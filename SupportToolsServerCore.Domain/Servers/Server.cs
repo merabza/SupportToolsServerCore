@@ -8,7 +8,8 @@ namespace SupportToolsServerCore.Domain.Servers;
 //ApiClient-ებია, RuntimeId კი სერვერის Runtime (კონტრაქტში სამივე სახელით გადაიცემა). FilesUserName და
 //FilesUsersGroupName სამიზნე სერვერის OS ანგარიშებია, ServerSideDownloadFolder და ServerSideDeployFolder კი მისი
 //გზები, რომლებსაც კლიენტის გზების გარდაქმნა არ ეხება. IsLocal კომპიუტერზეა დამოკიდებული და აქ არ ინახება (README G6).
-//სახელი AppSettings-ის დაშიფვრის გასაღების ნაწილია, ამიტომ სერვერის გადარქმევა წაშლა და ახლის შექმნაა
+//IsDecommissioned ნიშნავს, რომ სერვერი გაუქმებულია (აღარ გამოიყენება), ჩანაწერი კი ძველი კონფიგურაციის ნიმუშად რჩება;
+//სერვერი მას მხოლოდ ინახავს. სახელი AppSettings-ის დაშიფვრის გასაღების ნაწილია, ამიტომ სერვერის გადარქმევა წაშლა და ახლის შექმნაა
 public sealed class Server : VersionedEntity<ServerId>
 {
     public const int NameMaxLength = 100;
@@ -22,7 +23,7 @@ public sealed class Server : VersionedEntity<ServerId>
 
     public Server(ServerId id, string name, ApiClientId? webAgentId, ApiClientId? webAgentInstallerId,
         string? filesUserName, string? filesUsersGroupName, RuntimeId? runtimeId, string? serverSideDownloadFolder,
-        string? serverSideDeployFolder, int version) : base(id, version)
+        string? serverSideDeployFolder, bool isDecommissioned, int version) : base(id, version)
     {
         Name = name;
         WebAgentId = webAgentId;
@@ -32,6 +33,7 @@ public sealed class Server : VersionedEntity<ServerId>
         RuntimeId = runtimeId;
         ServerSideDownloadFolder = serverSideDownloadFolder;
         ServerSideDeployFolder = serverSideDeployFolder;
+        IsDecommissioned = isDecommissioned;
     }
 
     public string Name { get; private set; }
@@ -42,20 +44,22 @@ public sealed class Server : VersionedEntity<ServerId>
     public RuntimeId? RuntimeId { get; private set; }
     public string? ServerSideDownloadFolder { get; private set; }
     public string? ServerSideDeployFolder { get; private set; }
+    public bool IsDecommissioned { get; private set; }
 
     public static Server Create(string name, ApiClientId? webAgentId, ApiClientId? webAgentInstallerId,
         string? filesUserName, string? filesUsersGroupName, RuntimeId? runtimeId, string? serverSideDownloadFolder,
-        string? serverSideDeployFolder)
+        string? serverSideDeployFolder, bool isDecommissioned)
     {
         return new Server(ServerId.CreateUnique(), name, webAgentId, webAgentInstallerId, filesUserName,
-            filesUsersGroupName, runtimeId, serverSideDownloadFolder, serverSideDeployFolder, EntityVersion.Initial);
+            filesUsersGroupName, runtimeId, serverSideDownloadFolder, serverSideDeployFolder, isDecommissioned,
+            EntityVersion.Initial);
     }
 
     //რედაქტირება ვერსიას ზრდის. სახელის მხოლოდ რეგისტრის შეცვლა იგივე ჩანაწერის განახლებაა: დაშიფვრის გასაღებში
     //სახელი Capitalize-ით შედის, ანუ რეგისტრი იქ არ მოქმედებს
     public void Update(string name, ApiClientId? webAgentId, ApiClientId? webAgentInstallerId, string? filesUserName,
         string? filesUsersGroupName, RuntimeId? runtimeId, string? serverSideDownloadFolder,
-        string? serverSideDeployFolder)
+        string? serverSideDeployFolder, bool isDecommissioned)
     {
         Name = name;
         WebAgentId = webAgentId;
@@ -65,6 +69,7 @@ public sealed class Server : VersionedEntity<ServerId>
         RuntimeId = runtimeId;
         ServerSideDownloadFolder = serverSideDownloadFolder;
         ServerSideDeployFolder = serverSideDeployFolder;
+        IsDecommissioned = isDecommissioned;
         IncrementVersion();
     }
 }
