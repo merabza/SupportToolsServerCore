@@ -14,6 +14,8 @@ namespace SupportToolsServerCore.Domain.Projects;
 //OpenPort-ის ჩართვისას კლიენტის ინსტალაცია და საინსტალაციო სკრიპტი სერვისის Kestrel-ის პორტებს სერვერის firewall-ში
 //ხსნის; სერვერი მას მხოლოდ ინახავს. SpaEnvMode Vite-ის mode-ია, რომლითაც კლიენტი პროექტის ამ სერვერზე
 //გამოქვეყნებისას React ფრონტს აბილდებს (null — csproj-ის ნაგულისხმევი production); სერვერი მასაც მხოლოდ ინახავს.
+//HtmlDeployFolder სამიზნე სერვერის ფოლდერია (მაგ. /home/corpora/public_html), რომელშიც კლიენტის Update Html საიტს
+//გაშლის; კლიენტის გზების გარდაქმნა მას არ ეხება და სერვერი მასაც მხოლოდ ინახავს (null — არ არის).
 //ბაზის პარამეტრები პროექტის ბაზის პარამეტრების ტიპისაა (owned, ServerInfo-ს სტრიქონში). აგრეგატის შვილია, ამიტომ
 //საკუთარი ვერსია არ აქვს (README G7): მისი ნებისმიერი ცვლილება პროექტის ვერსიას ზრდის
 public sealed class ServerInfo : Entity<ServerInfoId>
@@ -21,7 +23,7 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     //API-ის ვერსიის იდენტიფიკატორი (v1)
     public const int ApiVersionIdMaxLength = 50;
 
-    //კანონიკური გზები (README G3), Windows-ის MAX_PATH
+    //კანონიკური გზები (README G3) და HtmlDeployFolder, Windows-ის MAX_PATH
     public const int PathMaxLength = 260;
 
     //OS-ის ანგარიში, სერვერის FilesUserName-ის მსგავსად
@@ -36,7 +38,7 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     public ServerInfo(ServerInfoId id, ServerId serverId, DeploymentEnvironmentId environmentId,
         ApiClientId? webAgentForCheckId, int serverSidePort, string? apiVersionId,
         string? appSettingsJsonSourceFileName, string? appSettingsEncodedJsonFileName, string? serviceUserName,
-        bool openPort, string? spaEnvMode) : base(id)
+        bool openPort, string? spaEnvMode, string? htmlDeployFolder) : base(id)
     {
         ServerId = serverId;
         EnvironmentId = environmentId;
@@ -48,6 +50,7 @@ public sealed class ServerInfo : Entity<ServerInfoId>
         ServiceUserName = serviceUserName;
         OpenPort = openPort;
         SpaEnvMode = spaEnvMode;
+        HtmlDeployFolder = htmlDeployFolder;
     }
 
     public ServerId ServerId { get; private set; }
@@ -63,6 +66,7 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     public string? ServiceUserName { get; private set; }
     public bool OpenPort { get; private set; }
     public string? SpaEnvMode { get; private set; }
+    public string? HtmlDeployFolder { get; private set; }
     public DatabaseParameters? CurrentDatabaseParameters { get; private set; }
     public DatabaseParameters? NewDatabaseParameters { get; private set; }
     public IReadOnlyList<ServerInfoAllowedTool> AllowedTools => _allowedTools;
@@ -71,12 +75,12 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     public static ServerInfo Create(ServerId serverId, DeploymentEnvironmentId environmentId,
         ApiClientId? webAgentForCheckId, int serverSidePort, string? apiVersionId,
         string? appSettingsJsonSourceFileName, string? appSettingsEncodedJsonFileName, string? serviceUserName,
-        bool openPort, string? spaEnvMode, DatabaseParameters? currentDatabaseParameters,
+        bool openPort, string? spaEnvMode, string? htmlDeployFolder, DatabaseParameters? currentDatabaseParameters,
         DatabaseParameters? newDatabaseParameters, IEnumerable<ServerInfoAllowedTool> allowedTools)
     {
         var serverInfo = new ServerInfo(ServerInfoId.CreateUnique(), serverId, environmentId, webAgentForCheckId,
             serverSidePort, apiVersionId, appSettingsJsonSourceFileName, appSettingsEncodedJsonFileName,
-            serviceUserName, openPort, spaEnvMode)
+            serviceUserName, openPort, spaEnvMode, htmlDeployFolder)
         {
             CurrentDatabaseParameters = currentDatabaseParameters, NewDatabaseParameters = newDatabaseParameters
         };
