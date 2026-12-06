@@ -37,18 +37,15 @@ public sealed class Project : VersionedEntity<ProjectId>
     private readonly List<ServerInfo> _serverInfos = [];
 
     //ბაზის პარამეტრებსა და შვილ კოლექციებს EF კონსტრუქტორით ვერ გადასცემს და ჩანაწერის წაკითხვისას თვითონ ავსებს
-    public Project(ProjectId id, string name, string projectType, string? projectGroupName,
-        string? projectDescription, int majorVersion, int minorVersion, bool useAlternativeWebAgent,
-        bool useLocalPackages, bool usesDatabase, EditorConfigFileTypeId? editorConfigFileTypeId,
-        string? mainProjectName,
-        string? apiContractsProjectName,
-        string? spaProjectName, string? dbContextName, string? programArchiveDateMask,
-        string? programArchiveExtension, string? parametersFileDateMask, string? parametersFileExtension,
-        string? projectFolderName, string? solutionFileName, string? projectSecurityFolderPath,
-        string? migrationStartupProjectFilePath, string? migrationProjectFilePath,
-        string? dataSeederRulesByTableStartupProjectFilePath, string? oldDataConvertorForDataSeeder,
-        string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName, string? keyGuidPart,
-        int version) : base(id, version)
+    public Project(ProjectId id, string name, string projectType, string? projectGroupName, string? projectDescription,
+        int majorVersion, int minorVersion, bool useAlternativeWebAgent, bool useLocalPackages, bool usesDatabase,
+        EditorConfigFileTypeId? editorConfigFileTypeId, string? mainProjectName, string? apiContractsProjectName,
+        string? spaProjectName, string? dbContextName, string? programArchiveDateMask, string? programArchiveExtension,
+        string? parametersFileDateMask, string? parametersFileExtension, string? projectFolderName,
+        string? solutionFileName, string? projectSecurityFolderPath, string? migrationStartupProjectFilePath,
+        string? migrationProjectFilePath, string? dataSeederRulesByTableStartupProjectFilePath,
+        string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName,
+        string? keyGuidPart, int version) : base(id, version)
     {
         Name = name;
         ProjectType = projectType;
@@ -126,29 +123,25 @@ public sealed class Project : VersionedEntity<ProjectId>
     public IReadOnlyList<ProjectRouteClass> RouteClasses => _routeClasses;
     public IReadOnlyList<ServerInfo> ServerInfos => _serverInfos;
 
-    public static Project Create(string name, string projectType, string? projectGroupName,
-        string? projectDescription, int majorVersion, int minorVersion, bool useAlternativeWebAgent,
-        bool useLocalPackages, bool usesDatabase, EditorConfigFileTypeId? editorConfigFileTypeId,
-        string? mainProjectName,
-        string? apiContractsProjectName,
-        string? spaProjectName, string? dbContextName, string? programArchiveDateMask,
-        string? programArchiveExtension, string? parametersFileDateMask, string? parametersFileExtension,
-        string? projectFolderName, string? solutionFileName, string? projectSecurityFolderPath,
-        string? migrationStartupProjectFilePath, string? migrationProjectFilePath,
-        string? dataSeederRulesByTableStartupProjectFilePath, string? oldDataConvertorForDataSeeder,
-        string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName, string? keyGuidPart,
-        DatabaseParameters? devDatabaseParameters,
-        DatabaseParameters? prodCopyDatabaseParameters, IEnumerable<ProjectGitRepo> gitRepos,
-        IEnumerable<ProjectNpmPackage> npmPackages, IEnumerable<ProjectRedundantFile> redundantFiles,
-        IEnumerable<ProjectAllowedTool> allowedTools, IEnumerable<ProjectEndpoint> endpoints,
-        IEnumerable<ProjectRouteClass> routeClasses, IEnumerable<ServerInfo> serverInfos)
+    public static Project Create(string name, string projectType, string? projectGroupName, string? projectDescription,
+        int majorVersion, int minorVersion, bool useAlternativeWebAgent, bool useLocalPackages, bool usesDatabase,
+        EditorConfigFileTypeId? editorConfigFileTypeId, string? mainProjectName, string? apiContractsProjectName,
+        string? spaProjectName, string? dbContextName, string? programArchiveDateMask, string? programArchiveExtension,
+        string? parametersFileDateMask, string? parametersFileExtension, string? projectFolderName,
+        string? solutionFileName, string? projectSecurityFolderPath, string? migrationStartupProjectFilePath,
+        string? migrationProjectFilePath, string? dataSeederRulesByTableStartupProjectFilePath,
+        string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName,
+        string? keyGuidPart, DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
+        IEnumerable<ProjectGitRepo> gitRepos, IEnumerable<ProjectNpmPackage> npmPackages,
+        IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ProjectAllowedTool> allowedTools,
+        IEnumerable<ProjectEndpoint> endpoints, IEnumerable<ProjectRouteClass> routeClasses,
+        IEnumerable<ServerInfo> serverInfos)
     {
         var project = new Project(ProjectId.CreateUnique(), name, projectType, projectGroupName, projectDescription,
             majorVersion, minorVersion, useAlternativeWebAgent, useLocalPackages, usesDatabase, editorConfigFileTypeId,
-            mainProjectName,
-            apiContractsProjectName, spaProjectName, dbContextName, programArchiveDateMask, programArchiveExtension,
-            parametersFileDateMask, parametersFileExtension, projectFolderName, solutionFileName,
-            projectSecurityFolderPath, migrationStartupProjectFilePath, migrationProjectFilePath,
+            mainProjectName, apiContractsProjectName, spaProjectName, dbContextName, programArchiveDateMask,
+            programArchiveExtension, parametersFileDateMask, parametersFileExtension, projectFolderName,
+            solutionFileName, projectSecurityFolderPath, migrationStartupProjectFilePath, migrationProjectFilePath,
             dataSeederRulesByTableStartupProjectFilePath, oldDataConvertorForDataSeeder, appSetEnKeysJsonFileName,
             pairedDbObjectsResultFileName, keyGuidPart, EntityVersion.Initial);
         project.ReplaceParts(devDatabaseParameters, prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles,
@@ -161,17 +154,17 @@ public sealed class Project : VersionedEntity<ProjectId>
     //შეცვლა (მაგალითად, მხოლოდ რეგისტრის) იგივე ჩანაწერის განახლებაა
     public void Update(string name, string projectType, string? projectGroupName, string? projectDescription,
         int majorVersion, int minorVersion, bool useAlternativeWebAgent, bool useLocalPackages, bool usesDatabase,
-        EditorConfigFileTypeId? editorConfigFileTypeId, string? mainProjectName, string? apiContractsProjectName, string? spaProjectName, string? dbContextName,
-        string? programArchiveDateMask, string? programArchiveExtension,
+        EditorConfigFileTypeId? editorConfigFileTypeId, string? mainProjectName, string? apiContractsProjectName,
+        string? spaProjectName, string? dbContextName, string? programArchiveDateMask, string? programArchiveExtension,
         string? parametersFileDateMask, string? parametersFileExtension, string? projectFolderName,
         string? solutionFileName, string? projectSecurityFolderPath, string? migrationStartupProjectFilePath,
         string? migrationProjectFilePath, string? dataSeederRulesByTableStartupProjectFilePath,
-        string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName,
-        string? pairedDbObjectsResultFileName, string? keyGuidPart, DatabaseParameters? devDatabaseParameters,
-        DatabaseParameters? prodCopyDatabaseParameters, IEnumerable<ProjectGitRepo> gitRepos,
-        IEnumerable<ProjectNpmPackage> npmPackages, IEnumerable<ProjectRedundantFile> redundantFiles,
-        IEnumerable<ProjectAllowedTool> allowedTools, IEnumerable<ProjectEndpoint> endpoints,
-        IEnumerable<ProjectRouteClass> routeClasses, IEnumerable<ServerInfo> serverInfos)
+        string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName,
+        string? keyGuidPart, DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
+        IEnumerable<ProjectGitRepo> gitRepos, IEnumerable<ProjectNpmPackage> npmPackages,
+        IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ProjectAllowedTool> allowedTools,
+        IEnumerable<ProjectEndpoint> endpoints, IEnumerable<ProjectRouteClass> routeClasses,
+        IEnumerable<ServerInfo> serverInfos)
     {
         Name = name;
         ProjectType = projectType;
@@ -207,11 +200,11 @@ public sealed class Project : VersionedEntity<ProjectId>
     }
 
     //ახალი სიები ჯერ კოპირდება, რადგან ისინი შეიძლება აგრეგატის მიმდინარე სიებიდან მოდიოდეს
-    private void ReplaceParts(DatabaseParameters? devDatabaseParameters,
-        DatabaseParameters? prodCopyDatabaseParameters, IEnumerable<ProjectGitRepo> gitRepos,
-        IEnumerable<ProjectNpmPackage> npmPackages, IEnumerable<ProjectRedundantFile> redundantFiles,
-        IEnumerable<ProjectAllowedTool> allowedTools, IEnumerable<ProjectEndpoint> endpoints,
-        IEnumerable<ProjectRouteClass> routeClasses, IEnumerable<ServerInfo> serverInfos)
+    private void ReplaceParts(DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
+        IEnumerable<ProjectGitRepo> gitRepos, IEnumerable<ProjectNpmPackage> npmPackages,
+        IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ProjectAllowedTool> allowedTools,
+        IEnumerable<ProjectEndpoint> endpoints, IEnumerable<ProjectRouteClass> routeClasses,
+        IEnumerable<ServerInfo> serverInfos)
     {
         List<ProjectGitRepo> newGitRepos = [.. gitRepos];
         List<ProjectNpmPackage> newNpmPackages = [.. npmPackages];

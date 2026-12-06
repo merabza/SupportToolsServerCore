@@ -62,10 +62,10 @@ public sealed class DatabaseServerConnection : VersionedEntity<DatabaseServerCon
     public string? DatabaseName { get; private set; }
     public IReadOnlyList<DatabaseFoldersSet> DatabaseFoldersSets => _databaseFoldersSets;
 
-    public static DatabaseServerConnection Create(string name, string databaseServerProvider,
-        ApiClientId? dbWebAgentId, string? remoteDbConnectionName, string? serverAddress,
-        bool windowsNtIntegratedSecurity, string? serverUser, string? serverPass, bool trustServerCertificate,
-        int connectionTimeOut, bool encrypt, string? databaseName, IEnumerable<DatabaseFoldersSet> databaseFoldersSets)
+    public static DatabaseServerConnection Create(string name, string databaseServerProvider, ApiClientId? dbWebAgentId,
+        string? remoteDbConnectionName, string? serverAddress, bool windowsNtIntegratedSecurity, string? serverUser,
+        string? serverPass, bool trustServerCertificate, int connectionTimeOut, bool encrypt, string? databaseName,
+        IEnumerable<DatabaseFoldersSet> databaseFoldersSets)
     {
         var databaseServerConnection = new DatabaseServerConnection(DatabaseServerConnectionId.CreateUnique(), name,
             databaseServerProvider, dbWebAgentId, remoteDbConnectionName, serverAddress, windowsNtIntegratedSecurity,

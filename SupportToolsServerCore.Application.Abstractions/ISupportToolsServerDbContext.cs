@@ -9,6 +9,7 @@ using SupportToolsServerCore.Domain.GitIgnoreFileTypes;
 using SupportToolsServerCore.Domain.GitRepoProjects;
 using SupportToolsServerCore.Domain.GitRepos;
 using SupportToolsServerCore.Domain.NpmPackages;
+using SupportToolsServerCore.Domain.ProjectModelTemplates;
 using SupportToolsServerCore.Domain.Projects;
 using SupportToolsServerCore.Domain.ProjectTemplates;
 using SupportToolsServerCore.Domain.ReactAppTemplates;
@@ -41,4 +42,5 @@ public interface ISupportToolsServerDbContext
     DbSet<Server> Servers { get; set; }
     DbSet<SmartSchema> SmartSchemas { get; set; }
     DbSet<StoredFile> StoredFiles { get; set; }
+    DbSet<ProjectModelTemplate> ProjectModelTemplates { get; set; }
 }

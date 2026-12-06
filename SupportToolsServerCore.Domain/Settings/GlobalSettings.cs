@@ -90,11 +90,11 @@ public sealed class GlobalSettings : VersionedEntity<GlobalSettingsId>
     }
 
     //რედაქტირება მთელ ჩანაწერს ანაცვლებს და ვერსიას ზრდის
-    public void Update(string? serviceDescriptionSignature, string? uploadTempExtension,
-        string? programArchiveDateMask, string? programArchiveExtension, string? parametersFileDateMask,
-        string? parametersFileExtension, string? mediatRLicenseKey, FileStorageId? fileStorageForExchangeId,
-        SmartSchemaId? smartSchemaForExchangeId, SmartSchemaId? smartSchemaForLocalId,
-        ApiClientId? localPackageManagerWebApiClientId, DatabasesBackupFilesExchange databasesBackupFilesExchange)
+    public void Update(string? serviceDescriptionSignature, string? uploadTempExtension, string? programArchiveDateMask,
+        string? programArchiveExtension, string? parametersFileDateMask, string? parametersFileExtension,
+        string? mediatRLicenseKey, FileStorageId? fileStorageForExchangeId, SmartSchemaId? smartSchemaForExchangeId,
+        SmartSchemaId? smartSchemaForLocalId, ApiClientId? localPackageManagerWebApiClientId,
+        DatabasesBackupFilesExchange databasesBackupFilesExchange)
     {
         ServiceDescriptionSignature = serviceDescriptionSignature;
         UploadTempExtension = uploadTempExtension;
