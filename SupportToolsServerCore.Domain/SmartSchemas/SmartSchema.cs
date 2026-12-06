@@ -24,8 +24,7 @@ public sealed class SmartSchema : VersionedEntity<SmartSchemaId>
 
     public static SmartSchema Create(string name, int lastPreserveCount, IEnumerable<SmartSchemaDetail> details)
     {
-        var smartSchema =
-            new SmartSchema(SmartSchemaId.CreateUnique(), name, lastPreserveCount, EntityVersion.Initial);
+        var smartSchema = new SmartSchema(SmartSchemaId.CreateUnique(), name, lastPreserveCount, EntityVersion.Initial);
         smartSchema._details.AddRange(details);
         return smartSchema;
     }

@@ -13,6 +13,5 @@ public interface IGitRepoProjectRepository
 
     //რეპოზიტორიის შენახული პროექტები დამოკიდებულებებით წასაშლელად, ახლები კი დასამატებლად რეგისტრირდება. handler-ი
     //ორივეს ერთი SaveChangesAsync-ით, ერთ ტრანზაქციაში ინახავს
-    Task Replace(GitRepoId gitRepoId, IEnumerable<GitRepoProject> gitRepoProjects,
-        CancellationToken cancellationToken);
+    Task Replace(GitRepoId gitRepoId, IEnumerable<GitRepoProject> gitRepoProjects, CancellationToken cancellationToken);
 }

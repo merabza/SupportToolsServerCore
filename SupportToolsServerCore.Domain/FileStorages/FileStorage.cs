@@ -18,8 +18,7 @@ public sealed class FileStorage : VersionedEntity<FileStorageId>
     public FileStorage(FileStorageId id, string name, string? fileStoragePath, string? userName, string? password,
         //int fileNameMaxLength,
         //int fileSizeSplitPositionInRow,
-        int ftpSiteLsFileOffset, int version) : base(id,
-        version)
+        int ftpSiteLsFileOffset, int version) : base(id, version)
     {
         Name = name;
         FileStoragePath = fileStoragePath;
