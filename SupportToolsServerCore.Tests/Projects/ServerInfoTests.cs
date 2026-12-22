@@ -26,7 +26,7 @@ public sealed class ServerInfoTests
 
         var serverInfo = new ServerInfo(id, serverId, environmentId, webAgentId, 5022, "v1",
             @"D:\1WorkSecurity\App\PAZISI\appsettings.json", @"D:\1WorkSecurity\App\PAZISI\appsettingsEncoded.json",
-            "merab", true, "staging", "/home/merab/public_html");
+            "merab", true, "staging", "/home/merab/public_html", "app.merab.ge");
 
         Assert.Equal(id, serverInfo.Id);
         Assert.Equal(serverId, serverInfo.ServerId);
@@ -41,6 +41,7 @@ public sealed class ServerInfoTests
         Assert.True(serverInfo.OpenPort);
         Assert.Equal("staging", serverInfo.SpaEnvMode);
         Assert.Equal("/home/merab/public_html", serverInfo.HtmlDeployFolder);
+        Assert.Equal("app.merab.ge", serverInfo.SiteDomain);
         Assert.Null(serverInfo.CurrentDatabaseParameters);
         Assert.Null(serverInfo.NewDatabaseParameters);
         Assert.Empty(serverInfo.AllowedTools);
@@ -57,9 +58,9 @@ public sealed class ServerInfoTests
         ServerInfoAllowedTool tool = ServerInfoAllowedTool.Create("ProgramUpdater");
 
         ServerInfo first = ServerInfo.Create(serverId, environmentId, null, 0, null, null, null, null, true, "staging",
-            "/home/corpora/public_html", current, next, [tool]);
+            "/home/corpora/public_html", "corpora.ge", current, next, [tool]);
         ServerInfo second = ServerInfo.Create(serverId, environmentId, null, 0, null, null, null, null, false, null,
-            null, null, null, []);
+            null, null, null, null, []);
 
         Assert.NotEqual(first.Id, second.Id);
         Assert.Equal(serverId, first.ServerId);
@@ -76,6 +77,8 @@ public sealed class ServerInfoTests
         Assert.Null(second.SpaEnvMode);
         Assert.Equal("/home/corpora/public_html", first.HtmlDeployFolder);
         Assert.Null(second.HtmlDeployFolder);
+        Assert.Equal("corpora.ge", first.SiteDomain);
+        Assert.Null(second.SiteDomain);
         Assert.Same(current, first.CurrentDatabaseParameters);
         Assert.Same(next, first.NewDatabaseParameters);
         Assert.Equal([tool], first.AllowedTools);
@@ -92,7 +95,7 @@ public sealed class ServerInfoTests
         List<ServerInfoAllowedTool> tools = [ServerInfoAllowedTool.Create("ServiceStarter")];
 
         ServerInfo serverInfo = ServerInfo.Create(ServerId.CreateUnique(), DeploymentEnvironmentId.CreateUnique(),
-            null, 0, null, null, null, null, false, null, null, null, null, tools);
+            null, 0, null, null, null, null, false, null, null, null, null, null, tools);
         tools.Add(ServerInfoAllowedTool.Create("ServiceStopper"));
 
         Assert.Equal(["ServiceStarter"], serverInfo.AllowedTools.Select(x => x.ToolName));

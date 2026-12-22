@@ -32,13 +32,16 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     //Vite-ის mode-ის სახელი (production, staging)
     public const int SpaEnvModeMaxLength = 50;
 
+    //DNS-ის სახელის ზღვარი
+    public const int SiteDomainMaxLength = 253;
+
     private readonly List<ServerInfoAllowedTool> _allowedTools = [];
 
     //ბაზის პარამეტრებსა და ინსტრუმენტებს EF კონსტრუქტორით ვერ გადასცემს და ჩანაწერის წაკითხვისას თვითონ ავსებს
     public ServerInfo(ServerInfoId id, ServerId serverId, DeploymentEnvironmentId environmentId,
         ApiClientId? webAgentForCheckId, int serverSidePort, string? apiVersionId,
         string? appSettingsJsonSourceFileName, string? appSettingsEncodedJsonFileName, string? serviceUserName,
-        bool openPort, string? spaEnvMode, string? htmlDeployFolder) : base(id)
+        bool openPort, string? spaEnvMode, string? htmlDeployFolder, string? siteDomain) : base(id)
     {
         ServerId = serverId;
         EnvironmentId = environmentId;
@@ -51,6 +54,7 @@ public sealed class ServerInfo : Entity<ServerInfoId>
         OpenPort = openPort;
         SpaEnvMode = spaEnvMode;
         HtmlDeployFolder = htmlDeployFolder;
+        SiteDomain = siteDomain;
     }
 
     public ServerId ServerId { get; private set; }
@@ -67,6 +71,10 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     public bool OpenPort { get; private set; }
     public string? SpaEnvMode { get; private set; }
     public string? HtmlDeployFolder { get; private set; }
+
+    //საიტის დომენი (მაგ. app.grammar.ge), რომელსაც კლიენტი დროებით გვერდზე გადართავს; სერვერი მას მხოლოდ ინახავს
+    public string? SiteDomain { get; private set; }
+
     public DatabaseParameters? CurrentDatabaseParameters { get; private set; }
     public DatabaseParameters? NewDatabaseParameters { get; private set; }
     public IReadOnlyList<ServerInfoAllowedTool> AllowedTools => _allowedTools;
@@ -75,12 +83,13 @@ public sealed class ServerInfo : Entity<ServerInfoId>
     public static ServerInfo Create(ServerId serverId, DeploymentEnvironmentId environmentId,
         ApiClientId? webAgentForCheckId, int serverSidePort, string? apiVersionId,
         string? appSettingsJsonSourceFileName, string? appSettingsEncodedJsonFileName, string? serviceUserName,
-        bool openPort, string? spaEnvMode, string? htmlDeployFolder, DatabaseParameters? currentDatabaseParameters,
-        DatabaseParameters? newDatabaseParameters, IEnumerable<ServerInfoAllowedTool> allowedTools)
+        bool openPort, string? spaEnvMode, string? htmlDeployFolder, string? siteDomain,
+        DatabaseParameters? currentDatabaseParameters, DatabaseParameters? newDatabaseParameters,
+        IEnumerable<ServerInfoAllowedTool> allowedTools)
     {
         var serverInfo = new ServerInfo(ServerInfoId.CreateUnique(), serverId, environmentId, webAgentForCheckId,
             serverSidePort, apiVersionId, appSettingsJsonSourceFileName, appSettingsEncodedJsonFileName,
-            serviceUserName, openPort, spaEnvMode, htmlDeployFolder)
+            serviceUserName, openPort, spaEnvMode, htmlDeployFolder, siteDomain)
         {
             CurrentDatabaseParameters = currentDatabaseParameters, NewDatabaseParameters = newDatabaseParameters
         };

@@ -25,7 +25,7 @@ public sealed class ProjectTests
             editorConfigFileTypeId, "Main" + s, "ApiContracts" + s, "Spa" + s, "DbContext" + s, "ArchiveMask" + s,
             "ArchiveExtension" + s, "ParametersMask" + s, "ParametersExtension" + s, "Folder" + s, "Solution" + s,
             "Security" + s, "MigrationStartup" + s, "Migration" + s, "SeederRules" + s, "OldDataConvertor" + s,
-            "AppSetEnKeys" + s, "PairedDbObjects" + s, "made-up-key" + s, version);
+            "AppSetEnKeys" + s, "PairedDbObjects" + s, "MaintenanceGit" + s, "made-up-key" + s, version);
     }
 
     private static void UpdateProject(Project project, string s, DatabaseParameters? dev,
@@ -38,14 +38,14 @@ public sealed class ProjectTests
             "Main" + s, "ApiContracts" + s, "Spa" + s, "DbContext" + s, "ArchiveMask" + s, "ArchiveExtension" + s,
             "ParametersMask" + s, "ParametersExtension" + s, "Folder" + s, "Solution" + s, "Security" + s,
             "MigrationStartup" + s, "Migration" + s, "SeederRules" + s, "OldDataConvertor" + s, "AppSetEnKeys" + s,
-            "PairedDbObjects" + s, "made-up-key" + s, dev, prodCopy, gitRepos, npmPackages, redundantFiles,
+            "PairedDbObjects" + s, "MaintenanceGit" + s, "made-up-key" + s, dev, prodCopy, gitRepos, npmPackages, redundantFiles,
             allowedTools, endpoints, routeClasses, serverInfos ?? []);
     }
 
     private static ServerInfo NewServerInfo(int serverSidePort, params string[] toolNames)
     {
         return ServerInfo.Create(ServerId.CreateUnique(), DeploymentEnvironmentId.CreateUnique(), null,
-            serverSidePort, "v1", null, null, "merab", false, null, null, null, null,
+            serverSidePort, "v1", null, null, "merab", false, null, null, null, null, null,
             toolNames.Select(ServerInfoAllowedTool.Create));
     }
 
@@ -77,6 +77,7 @@ public sealed class ProjectTests
         Assert.Equal("OldDataConvertor" + s, project.OldDataConvertorForDataSeeder);
         Assert.Equal("AppSetEnKeys" + s, project.AppSetEnKeysJsonFileName);
         Assert.Equal("PairedDbObjects" + s, project.PairedDbObjectsResultFileName);
+        Assert.Equal("MaintenanceGit" + s, project.MaintenanceGitName);
         Assert.Equal("made-up-key" + s, project.KeyGuidPart);
     }
 
@@ -124,10 +125,10 @@ public sealed class ProjectTests
         ServerInfo serverInfo = NewServerInfo(5022, "ProgramUpdater");
 
         Project first = Project.Create("App", "IsService", null, null, 1, 0, false, false, true, null, null, null, null, null,
-            null, null, null, null, @"D:\1WorkDotnet\App", null, null, null, null, null, null, null, null, null, dev,
+            null, null, null, null, @"D:\1WorkDotnet\App", null, null, null, null, null, null, null, null, null, null, dev,
             null, [gitRepo], [npmPackage], [redundantFile], [allowedTool], [endpoint], [routeClass], [serverInfo]);
         Project second = Project.Create("App", "IsService", null, null, 1, 0, false, false, true, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, [], [], [],
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, [], [], [],
             [], [], [], []);
 
         Assert.NotEqual(first.Id, second.Id);
@@ -282,7 +283,7 @@ public sealed class ProjectTests
         List<ServerInfo> serverInfos = [NewServerInfo(5022)];
 
         Project project = Project.Create("App", "Standard", null, null, 1, 0, false, false, true, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, [], [],
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, [], [],
             redundantFiles, allowedTools, [], [], serverInfos);
         redundantFiles.Add(ProjectRedundantFile.Create("*.xml"));
         allowedTools.Add(ProjectAllowedTool.Create("GenerateApiRoutes"));

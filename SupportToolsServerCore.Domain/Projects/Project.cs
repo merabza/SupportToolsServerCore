@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SupportToolsServerCore.Domain.EditorConfigFileTypes;
+using SupportToolsServerCore.Domain.GitRepos;
 using SupportToolsServerCore.Domain.Primitives;
 
 namespace SupportToolsServerCore.Domain.Projects;
@@ -26,6 +27,9 @@ public sealed class Project : VersionedEntity<ProjectId>
     //კანონიკური გზები (README G3), Windows-ის MAX_PATH
     public const int PathMaxLength = 260;
 
+    //GitRepo.NameMaxLength-ის ტოლია
+    public const int MaintenanceGitNameMaxLength = GitRepo.NameMaxLength;
+
     public const int KeyGuidPartMaxLength = 256;
 
     private readonly List<ProjectAllowedTool> _allowedTools = [];
@@ -45,7 +49,7 @@ public sealed class Project : VersionedEntity<ProjectId>
         string? solutionFileName, string? projectSecurityFolderPath, string? migrationStartupProjectFilePath,
         string? migrationProjectFilePath, string? dataSeederRulesByTableStartupProjectFilePath,
         string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName,
-        string? keyGuidPart, int version) : base(id, version)
+        string? maintenanceGitName, string? keyGuidPart, int version) : base(id, version)
     {
         Name = name;
         ProjectType = projectType;
@@ -74,6 +78,7 @@ public sealed class Project : VersionedEntity<ProjectId>
         OldDataConvertorForDataSeeder = oldDataConvertorForDataSeeder;
         AppSetEnKeysJsonFileName = appSetEnKeysJsonFileName;
         PairedDbObjectsResultFileName = pairedDbObjectsResultFileName;
+        MaintenanceGitName = maintenanceGitName;
         KeyGuidPart = keyGuidPart;
     }
 
@@ -112,6 +117,10 @@ public sealed class Project : VersionedEntity<ProjectId>
     public string? OldDataConvertorForDataSeeder { get; private set; }
     public string? AppSetEnKeysJsonFileName { get; private set; }
     public string? PairedDbObjectsResultFileName { get; private set; }
+
+    //პროექტის git-ებიდან ის, რომელშიც დროებითი („მიმდინარეობს სამუშაოები“) გვერდია. სერვერი მას მხოლოდ ინახავს
+    public string? MaintenanceGitName { get; private set; }
+
     public string? KeyGuidPart { get; private set; }
     public DatabaseParameters? DevDatabaseParameters { get; private set; }
     public DatabaseParameters? ProdCopyDatabaseParameters { get; private set; }
@@ -131,7 +140,7 @@ public sealed class Project : VersionedEntity<ProjectId>
         string? solutionFileName, string? projectSecurityFolderPath, string? migrationStartupProjectFilePath,
         string? migrationProjectFilePath, string? dataSeederRulesByTableStartupProjectFilePath,
         string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName,
-        string? keyGuidPart, DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
+        string? maintenanceGitName, string? keyGuidPart, DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
         IEnumerable<ProjectGitRepo> gitRepos, IEnumerable<ProjectNpmPackage> npmPackages,
         IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ProjectAllowedTool> allowedTools,
         IEnumerable<ProjectEndpoint> endpoints, IEnumerable<ProjectRouteClass> routeClasses,
@@ -143,7 +152,7 @@ public sealed class Project : VersionedEntity<ProjectId>
             programArchiveExtension, parametersFileDateMask, parametersFileExtension, projectFolderName,
             solutionFileName, projectSecurityFolderPath, migrationStartupProjectFilePath, migrationProjectFilePath,
             dataSeederRulesByTableStartupProjectFilePath, oldDataConvertorForDataSeeder, appSetEnKeysJsonFileName,
-            pairedDbObjectsResultFileName, keyGuidPart, EntityVersion.Initial);
+            pairedDbObjectsResultFileName, maintenanceGitName, keyGuidPart, EntityVersion.Initial);
         project.ReplaceParts(devDatabaseParameters, prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles,
             allowedTools, endpoints, routeClasses, serverInfos);
         return project;
@@ -160,7 +169,7 @@ public sealed class Project : VersionedEntity<ProjectId>
         string? solutionFileName, string? projectSecurityFolderPath, string? migrationStartupProjectFilePath,
         string? migrationProjectFilePath, string? dataSeederRulesByTableStartupProjectFilePath,
         string? oldDataConvertorForDataSeeder, string? appSetEnKeysJsonFileName, string? pairedDbObjectsResultFileName,
-        string? keyGuidPart, DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
+        string? maintenanceGitName, string? keyGuidPart, DatabaseParameters? devDatabaseParameters, DatabaseParameters? prodCopyDatabaseParameters,
         IEnumerable<ProjectGitRepo> gitRepos, IEnumerable<ProjectNpmPackage> npmPackages,
         IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ProjectAllowedTool> allowedTools,
         IEnumerable<ProjectEndpoint> endpoints, IEnumerable<ProjectRouteClass> routeClasses,
@@ -193,6 +202,7 @@ public sealed class Project : VersionedEntity<ProjectId>
         OldDataConvertorForDataSeeder = oldDataConvertorForDataSeeder;
         AppSetEnKeysJsonFileName = appSetEnKeysJsonFileName;
         PairedDbObjectsResultFileName = pairedDbObjectsResultFileName;
+        MaintenanceGitName = maintenanceGitName;
         KeyGuidPart = keyGuidPart;
         ReplaceParts(devDatabaseParameters, prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles,
             allowedTools, endpoints, routeClasses, serverInfos);
